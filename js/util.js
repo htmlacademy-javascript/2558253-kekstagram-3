@@ -1,8 +1,19 @@
 const DATA_ERROR_SHOW_TIME = 5000;
 
-const showDataErrorMessage = () => {
-  const template = document.querySelector('#data-error');
-  const errorElement = template.content.firstElementChild.cloneNode(true);
+const errorLoadDataTemplate = document.querySelector('#data-error').content.firstElementChild;
+
+const errorMessage = {
+  FILE_TYPES: 'Неверный формат файла. Допустимые форматы: jpg, jpeg, png, webp, gif.',
+  LOAD_DATA: 'Ошибка загрузки данных. Попробуйте обновить страницу.',
+  SEND_DATA: 'Ошибка отправки данных. Попробуйте еще раз.',
+};
+
+const showErrorMessage = (message) => {
+  const errorElement = errorLoadDataTemplate.cloneNode(true);
+
+  if (message) {
+    errorElement.querySelector('.data-error__title').textContent = message;
+  }
 
   document.body.append(errorElement);
 
@@ -128,4 +139,4 @@ function throttle (callback, delayBetweenFrames) {
   };
 }
 
-export { showDataErrorMessage, showSubmitSuccessMessage, showSubmitErrorMessage, getRandomInt, getRandomArrayElement, getUniqueId, debounce, throttle };
+export { showErrorMessage, showSubmitSuccessMessage, showSubmitErrorMessage, getRandomInt, getRandomArrayElement, getUniqueId, debounce, throttle, errorMessage };
