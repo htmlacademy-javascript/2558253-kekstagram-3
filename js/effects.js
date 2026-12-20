@@ -20,7 +20,11 @@ noUiSlider.create(slider, {
   range: { min: 0, max: 100 },
   start: 100,
   step: 1,
-  connect: 'lower'
+  connect: 'lower',
+  format: {
+    to: (value) => Number(value),
+    from: (value) => parseFloat(value),
+  },
 });
 
 const applyEffect = (value) => {
