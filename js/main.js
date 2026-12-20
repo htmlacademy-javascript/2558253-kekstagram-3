@@ -1,6 +1,6 @@
 import { renderThumbnails } from './thumbnails';
 import { getData } from './api';
-import { showDataErrorMessage, showSubmitSuccessMessage, showSubmitErrorMessage } from './util';
+import { showErrorMessage, showSubmitSuccessMessage, showSubmitErrorMessage } from './util';
 import { setUploadFormSubmit, closeUploadForm } from './img-upload-form';
 import { initFilters } from './filters';
 
@@ -13,7 +13,7 @@ getData()
     initFilters(pictures, renderThumbnails);
   })
   .catch(() => {
-    showDataErrorMessage();
+    showErrorMessage();
   });
 
 const onUploadSuccess = () => {
