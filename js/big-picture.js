@@ -6,7 +6,7 @@ const bigPictureContainer = document.querySelector('.big-picture');
 const bigPictureImg = bigPictureContainer.querySelector('.big-picture__img img');
 const likesCount = bigPictureContainer.querySelector('.likes-count');
 const commentShownCount = bigPictureContainer.querySelector('.social__comment-shown-count');
-const commentTotalCout = bigPictureContainer.querySelector('.social__comment-total-count');
+const commentTotalCount = bigPictureContainer.querySelector('.social__comment-total-count');
 const commentsList = bigPictureContainer.querySelector('.social__comments');
 const bigPictureDescription = bigPictureContainer.querySelector('.social__caption');
 const commentsLoaderButton = bigPictureContainer.querySelector('.comments-loader');
@@ -53,7 +53,7 @@ const renderComments = () => {
   }
 };
 
-const onCommetsLoaderButtonClick = () => {
+const onCommentsLoaderButtonClick = () => {
   renderComments();
 };
 
@@ -72,9 +72,7 @@ function closeBigPicture () {
   bigPictureContainer.classList.add('hidden');
   document.body.classList.remove('modal-open');
 
-  closeButton.removeEventListener('click', onCloseButtonClick);
   document.removeEventListener('keydown', onDocumentEscKeydown);
-  commentsLoaderButton.removeEventListener('click', onCommetsLoaderButtonClick);
 }
 
 const openBigPicture = ({url, description, likes, comments}) => {
@@ -86,7 +84,7 @@ const openBigPicture = ({url, description, likes, comments}) => {
 
   bigPictureImg.src = url;
   likesCount.textContent = likes;
-  commentTotalCout.textContent = comments.length;
+  commentTotalCount.textContent = comments.length;
   bigPictureDescription.textContent = description;
 
   renderComments();
@@ -94,9 +92,10 @@ const openBigPicture = ({url, description, likes, comments}) => {
   bigPictureContainer.classList.remove('hidden');
   document.body.classList.add('modal-open');
 
-  closeButton.addEventListener('click', onCloseButtonClick);
   document.addEventListener('keydown', onDocumentEscKeydown);
-  commentsLoaderButton.addEventListener('click', onCommetsLoaderButtonClick);
 };
+
+closeButton.addEventListener('click', onCloseButtonClick);
+commentsLoaderButton.addEventListener('click', onCommentsLoaderButtonClick);
 
 export { openBigPicture };
