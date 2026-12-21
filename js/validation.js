@@ -25,7 +25,7 @@ const validateHashtagFormat = (value) => {
   return hashtags.every((hashtag) => HASHTAG_REGEX.test(hashtag));
 };
 
-const validateComment = (value) => value.trim().length <= MAX_COMMENT_LENGTH;
+const validateComment = (value) => value.length <= MAX_COMMENT_LENGTH;
 
 const initValidation = (form) => {
   const pristine = new Pristine(form, {
@@ -56,7 +56,7 @@ const initValidation = (form) => {
   pristine.addValidator(
     hashtagInput,
     validateHashtagFormat,
-    `Хэштег должен начинаться с #, содержать только буквы и цифры, быть не длиннее ${MAX_HASHTAG_LENGTH - 1} символов`,
+    `Хэштег должен начинаться с #, содержать только буквы и цифры, быть не длиннее ${MAX_HASHTAG_LENGTH} символов`,
     1,
     true
   );

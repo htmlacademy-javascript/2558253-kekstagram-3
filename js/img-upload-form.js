@@ -23,6 +23,7 @@ const effectsPreviews = document.querySelectorAll('.effects__preview');
 
 let currentUrl = null;
 let scale = SCALE_DEFAULT;
+let isSending = false;
 
 const updateScale = (value) => {
   scale = value;
@@ -44,6 +45,11 @@ const onDocumentEscKeydown = (evt) => {
 };
 
 function closeUploadForm() {
+  if (isSending) {
+    return;
+  }
+
+  resetEffects();
   pristine.reset();
   uploadForm.reset();
   updateScale(SCALE_DEFAULT);
@@ -112,12 +118,22 @@ const setUploadFormSubmit = (onSuccess, onError) => {
       return;
     }
 
+    isSending = true;
     submitButton.disabled = true;
 
     sendData(new FormData(uploadForm))
-      .then(onSuccess)
-      .catch(onError)
+      .then(
+        () => {
+          isSending = false;
+          onSuccess();
+        },
+        () => {
+          isSending = false;
+          onError();
+        }
+      )
       .finally(() => {
+        isSending = false;
         submitButton.disabled = false;
       });
   });
